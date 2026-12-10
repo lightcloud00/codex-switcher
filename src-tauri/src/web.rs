@@ -16,10 +16,11 @@ use crate::commands::{
     complete_login, delete_account, export_accounts_full_encrypted_bytes, fetch_claude_prometheus,
     fetch_claude_seat_subscriptions, fetch_claude_seats, fetch_claude_usage, fetch_usage,
     get_account_usage_stats, get_active_account_info, get_masked_account_ids, get_provider_access,
-    get_use_next_plan, import_accounts_full_encrypted_bytes, kill_codex_processes, list_accounts,
-    open_login_url, refresh_account_metadata, refresh_all_accounts_usage, rename_account,
-    save_provider_dates, set_masked_account_ids, start_login, switch_account, warmup_account,
-    warmup_all_accounts, BackupUnlock, PlanDates,
+    get_smart_router_status, get_use_next_plan, import_accounts_full_encrypted_bytes,
+    kill_codex_processes, list_accounts, open_login_url, refresh_account_metadata,
+    refresh_all_accounts_usage, rename_account, save_provider_dates, set_masked_account_ids,
+    smart_router_route_set, smart_router_set_setting, start_login, switch_account, warmup_account,
+    warmup_all_accounts, BackupUnlock, PlanDates, RouteSetArgs, SettingArgs, StatusArgs,
 };
 use crate::types::UsageInfo;
 
@@ -248,6 +249,26 @@ async fn invoke_web_command(command: &str, payload: Value) -> Result<Value, Stri
             Ok(Value::Null)
         }
         "get_claude_prometheus" => fetch_claude_prometheus().await,
+        // Smart Router: the helper owns the ledger, and prepaid funding is not settable from here.
+        "get_smart_router_status" => {
+            let args: StatusArgs = parse_args(payload)?;
+            get_smart_router_status(args.refresh).await
+        }
+        "smart_router_route_set" => {
+            let args: RouteSetArgs = parse_args(payload)?;
+            smart_router_route_set(
+                args.route_id,
+                args.enabled,
+                args.priority,
+                args.disable_for_seconds,
+                args.reason,
+            )
+            .await
+        }
+        "smart_router_set_setting" => {
+            let args: SettingArgs = parse_args(payload)?;
+            smart_router_set_setting(args.key, args.value).await
+        }
         "get_use_next_plan" => {
             let args: UseNextArgs = parse_args(payload)?;
             to_json(get_use_next_plan(args.usages).await?)
@@ -458,5 +479,42 @@ mod tests {
             .await
             .unwrap_err();
         assert!(err.starts_with("Unsupported web command"), "{err}");
+    }
+
+    #[tokio::test]
+    async fn smart_router_arguments_are_validated_before_any_helper_runs() {
+        let bad = [
+            (
+                "smart_router_route_set",
+                json!({"routeId": "Bad Id", "enabled": true}),
+            ),
+            (
+                "smart_router_route_set",
+                json!({"routeId": "ok", "priority": 99.0}),
+            ),
+            (
+                "smart_router_route_set",
+                json!({"routeId": "ok", "disableForSeconds": 5}),
+            ),
+            ("smart_router_route_set", json!({"routeId": "ok"})),
+            (
+                "smart_router_set_setting",
+                json!({"key": "allow_prepaid", "value": true}),
+            ),
+        ];
+        for (command, payload) in bad {
+            let err = invoke_web_command(command, payload.clone())
+                .await
+                .unwrap_err();
+            assert!(
+                !err.starts_with("Unsupported web command"),
+                "{command} {payload}"
+            );
+            assert!(!err.contains("not installed"), "{command} {payload}: {err}");
+        }
+        let err = invoke_web_command("smart_router_route_set", json!({"enabled": true}))
+            .await
+            .unwrap_err();
+        assert!(err.starts_with("Invalid command payload"), "{err}");
     }
 }
