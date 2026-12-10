@@ -1,0 +1,559 @@
+{
+  "schema": "aos.smart-router.status.v1",
+  "generated_at": "2026-12-10T12:00:00Z",
+  "host": "mac1",
+  "ledger": {
+    "path": "~/.local/state/aos-smart-router/ledger.sqlite3",
+    "host": "mac1",
+    "schema_version": 1
+  },
+  "auto_routing_enabled": true,
+  "settings": {
+    "auto_routing_enabled": "1",
+    "allow_prepaid": "0",
+    "max_attempts": "4",
+    "estimated_ok": "1",
+    "estimate_safety": "0.8",
+    "freshness_ttl_s": "21600"
+  },
+  "providers": [
+    {
+      "provider_id": "minimax",
+      "display": "MiniMax",
+      "classification": "coding_agent_app",
+      "integration": "integrated",
+      "billing_type": "subscription",
+      "enabled": true,
+      "health": "ok",
+      "health_detail": "last call ok",
+      "last_verified_at": "2026-12-10T11:45:00Z",
+      "freshness": "fresh",
+      "routes": [
+        {
+          "route_id": "minimax:m3",
+          "model_id": "MiniMax-M3",
+          "enabled": true,
+          "priority": 2.0,
+          "disabled_until": null,
+          "eligible": true,
+          "ineligible_reasons": [],
+          "funding_kind": "subscription",
+          "billing": "subscription",
+          "data_policy": "private_ok",
+          "gateway_alias": "minimax-m3",
+          "allowances": [
+            {
+              "window": "session5h",
+              "quota_type": "requests",
+              "unit": "requests",
+              "total": 100,
+              "used": 18,
+              "remaining": 82,
+              "held": 0,
+              "percent_used": 18.0,
+              "reset_at": "2026-12-10T15:00:00Z",
+              "subscription_expires_at": "2026-12-31T00:00:00Z",
+              "verification": "VERIFIED",
+              "source": "provider_api",
+              "last_verified_at": "2026-12-10T11:45:00Z",
+              "freshness": "fresh",
+              "pool_id": "minimax-sub"
+            },
+            {
+              "window": "week",
+              "quota_type": "requests",
+              "unit": "requests",
+              "total": 1000,
+              "used": 412,
+              "remaining": 588,
+              "held": 0,
+              "percent_used": 41.2,
+              "reset_at": "2026-12-14T00:00:00Z",
+              "subscription_expires_at": "2026-12-31T00:00:00Z",
+              "verification": "VERIFIED",
+              "source": "provider_api",
+              "last_verified_at": "2026-12-10T11:45:00Z",
+              "freshness": "fresh",
+              "pool_id": "minimax-sub"
+            }
+          ],
+          "health": {
+            "state": "ok",
+            "consecutive_failures": 0,
+            "cooldown_until": null,
+            "last_error_class": null,
+            "last_success_at": "2026-12-10T11:50:00Z",
+            "ewma_success": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "openrouter",
+      "display": "OpenRouter (free models)",
+      "classification": "aggregator",
+      "integration": "integrated",
+      "billing_type": "free",
+      "enabled": true,
+      "health": "degraded",
+      "health_detail": "2 recent timeouts",
+      "last_verified_at": "2026-12-10T10:00:00Z",
+      "freshness": "stale",
+      "routes": [
+        {
+          "route_id": "openrouter:qwen3-coder:free",
+          "model_id": "qwen/qwen3-coder:free",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": true,
+          "ineligible_reasons": [],
+          "funding_kind": "free_tier",
+          "billing": "free",
+          "data_policy": "public_only",
+          "gateway_alias": "or-qwen-free",
+          "allowances": [
+            {
+              "window": "day",
+              "quota_type": "requests",
+              "unit": "requests",
+              "total": 50,
+              "used": 12,
+              "remaining": 38,
+              "held": 0,
+              "percent_used": 24.0,
+              "reset_at": "2026-12-11T00:00:00Z",
+              "subscription_expires_at": null,
+              "verification": "ESTIMATED",
+              "source": "documented_limit",
+              "last_verified_at": null,
+              "freshness": "unknown",
+              "pool_id": "openrouter-free"
+            }
+          ],
+          "health": {
+            "state": "degraded",
+            "consecutive_failures": 2,
+            "cooldown_until": null,
+            "last_error_class": "timeout",
+            "last_success_at": "2026-12-10T11:00:00Z",
+            "ewma_success": 0.7
+          }
+        },
+        {
+          "route_id": "openrouter:gpt-5",
+          "model_id": "openai/gpt-5",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "i2_openrouter_requires_free_model",
+            "funding:pay_as_you_go"
+          ],
+          "funding_kind": "pay_as_you_go",
+          "billing": "paid",
+          "data_policy": "unknown",
+          "gateway_alias": "or-gpt5",
+          "allowances": [
+            {
+              "window": "balance",
+              "quota_type": "usd",
+              "unit": "usd",
+              "total": null,
+              "used": null,
+              "remaining": null,
+              "held": 0,
+              "percent_used": null,
+              "reset_at": null,
+              "subscription_expires_at": null,
+              "verification": "UNKNOWN",
+              "source": "unknown",
+              "last_verified_at": null,
+              "freshness": "unknown",
+              "pool_id": "openrouter-paid"
+            }
+          ],
+          "health": {
+            "state": "ok",
+            "consecutive_failures": 0,
+            "cooldown_until": null,
+            "last_error_class": null,
+            "last_success_at": "2026-12-10T11:50:00Z",
+            "ewma_success": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "deepseek",
+      "display": "DeepSeek",
+      "classification": "direct_api",
+      "integration": "integrated",
+      "billing_type": "prepaid",
+      "enabled": true,
+      "health": "ok",
+      "health_detail": "",
+      "last_verified_at": "2026-12-10T11:55:00Z",
+      "freshness": "fresh",
+      "routes": [
+        {
+          "route_id": "deepseek:v4-flash",
+          "model_id": "deepseek-v4-flash",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "funding:topped_up"
+          ],
+          "funding_kind": "topped_up",
+          "billing": "prepaid",
+          "data_policy": "private_ok",
+          "gateway_alias": "ds-flash",
+          "allowances": [
+            {
+              "window": "balance",
+              "quota_type": "usd",
+              "unit": "usd",
+              "total": 55.95,
+              "used": 4.0,
+              "remaining": 51.95,
+              "held": 0,
+              "percent_used": 7.1,
+              "reset_at": null,
+              "subscription_expires_at": null,
+              "verification": "VERIFIED",
+              "source": "provider_api",
+              "last_verified_at": "2026-12-10T11:55:00Z",
+              "freshness": "fresh",
+              "pool_id": "deepseek-bal"
+            }
+          ],
+          "health": {
+            "state": "ok",
+            "consecutive_failures": 0,
+            "cooldown_until": null,
+            "last_error_class": null,
+            "last_success_at": "2026-12-10T11:50:00Z",
+            "ewma_success": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "gemini",
+      "display": "Gemini AI Studio",
+      "classification": "direct_api",
+      "integration": "integrated",
+      "billing_type": "free",
+      "enabled": true,
+      "health": "exhausted",
+      "health_detail": "daily quota used up",
+      "last_verified_at": "2026-12-10T11:30:00Z",
+      "freshness": "fresh",
+      "routes": [
+        {
+          "route_id": "gemini:2.5-flash",
+          "model_id": "gemini-2.5-flash",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "quota_exhausted:day"
+          ],
+          "funding_kind": "free_tier",
+          "billing": "free",
+          "data_policy": "public_only",
+          "gateway_alias": "gem-flash",
+          "allowances": [
+            {
+              "window": "day",
+              "quota_type": "requests",
+              "unit": "requests",
+              "total": 250,
+              "used": 250,
+              "remaining": 0,
+              "held": 0,
+              "percent_used": 100.0,
+              "reset_at": "2026-12-11T08:00:00Z",
+              "subscription_expires_at": null,
+              "verification": "VERIFIED",
+              "source": "headers",
+              "last_verified_at": "2026-12-10T11:30:00Z",
+              "freshness": "fresh",
+              "pool_id": "gemini-free"
+            }
+          ],
+          "health": {
+            "state": "exhausted",
+            "consecutive_failures": 0,
+            "cooldown_until": null,
+            "last_error_class": "quota",
+            "last_success_at": "2026-12-10T11:50:00Z",
+            "ewma_success": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "cursor",
+      "display": "Cursor",
+      "classification": "coding_agent_app",
+      "integration": "catalog_only",
+      "billing_type": "subscription",
+      "enabled": false,
+      "health": "ok",
+      "health_detail": "not connected to a gateway",
+      "last_verified_at": null,
+      "freshness": "unknown",
+      "routes": [
+        {
+          "route_id": "cursor:composer",
+          "model_id": "composer-2.5",
+          "enabled": false,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "disabled",
+            "not_integrated:catalog_only"
+          ],
+          "funding_kind": "subscription",
+          "billing": "subscription",
+          "data_policy": "unknown",
+          "gateway_alias": null,
+          "allowances": [
+            {
+              "window": "month",
+              "quota_type": "requests",
+              "unit": "requests",
+              "total": null,
+              "used": null,
+              "remaining": null,
+              "held": 0,
+              "percent_used": null,
+              "reset_at": null,
+              "subscription_expires_at": "2026-12-05T00:00:00Z",
+              "verification": "UNKNOWN",
+              "source": "unknown",
+              "last_verified_at": null,
+              "freshness": "unknown",
+              "pool_id": "cursor-sub"
+            }
+          ],
+          "health": {
+            "state": "ok",
+            "consecutive_failures": 0,
+            "cooldown_until": null,
+            "last_error_class": null,
+            "last_success_at": null,
+            "ewma_success": null
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "kimi",
+      "display": "Kimi",
+      "classification": "direct_api",
+      "integration": "integrated",
+      "billing_type": "prepaid",
+      "enabled": true,
+      "health": "payment_blocked",
+      "health_detail": "HTTP 402 on last call",
+      "last_verified_at": "2026-12-10T09:00:00Z",
+      "freshness": "stale",
+      "routes": [
+        {
+          "route_id": "kimi:k2",
+          "model_id": "kimi-k2",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "health:payment_blocked"
+          ],
+          "funding_kind": "topped_up",
+          "billing": "prepaid",
+          "data_policy": "unknown",
+          "gateway_alias": "kimi-k2",
+          "allowances": [
+            {
+              "window": "balance",
+              "quota_type": "usd",
+              "unit": "usd",
+              "total": 10,
+              "used": 10,
+              "remaining": 0,
+              "held": 0,
+              "percent_used": 100.0,
+              "reset_at": null,
+              "subscription_expires_at": null,
+              "verification": "VERIFIED",
+              "source": "provider_api",
+              "last_verified_at": "2026-12-10T09:00:00Z",
+              "freshness": "stale",
+              "pool_id": "kimi-bal"
+            }
+          ],
+          "health": {
+            "state": "payment_blocked",
+            "consecutive_failures": 1,
+            "cooldown_until": null,
+            "last_error_class": "http_402",
+            "last_success_at": "2026-12-09T20:00:00Z",
+            "ewma_success": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "provider_id": "zai",
+      "display": "Z.ai",
+      "classification": "direct_api",
+      "integration": "integrated",
+      "billing_type": "free",
+      "enabled": true,
+      "health": "auth_failed",
+      "health_detail": "HTTP 401 on last call",
+      "last_verified_at": "2026-12-10T08:00:00Z",
+      "freshness": "stale",
+      "routes": [
+        {
+          "route_id": "zai:glm",
+          "model_id": "glm-4.6",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": null,
+          "eligible": false,
+          "ineligible_reasons": [
+            "health:auth_failed"
+          ],
+          "funding_kind": "granted_free",
+          "billing": "free",
+          "data_policy": "private_ok",
+          "gateway_alias": "zai-glm",
+          "allowances": [
+            {
+              "window": "day",
+              "quota_type": "tokens",
+              "unit": "tokens",
+              "total": 1000000,
+              "used": null,
+              "remaining": null,
+              "held": 0,
+              "percent_used": null,
+              "reset_at": null,
+              "subscription_expires_at": null,
+              "verification": "UNKNOWN",
+              "source": "unknown",
+              "last_verified_at": null,
+              "freshness": "unknown",
+              "pool_id": "zai-free"
+            }
+          ],
+          "health": {
+            "state": "auth_failed",
+            "consecutive_failures": 1,
+            "cooldown_until": null,
+            "last_error_class": "http_401",
+            "last_success_at": "2026-12-08T20:00:00Z",
+            "ewma_success": 0.6
+          }
+        },
+        {
+          "route_id": "zai:glm-air",
+          "model_id": "glm-4.5-air",
+          "enabled": true,
+          "priority": 1.0,
+          "disabled_until": "2026-12-10T12:20:00Z",
+          "eligible": false,
+          "ineligible_reasons": [
+            "health:cooldown",
+            "disabled_until:2026-12-10T12:20:00Z"
+          ],
+          "funding_kind": "granted_free",
+          "billing": "free",
+          "data_policy": "private_ok",
+          "gateway_alias": "zai-air",
+          "allowances": [
+            {
+              "window": "day",
+              "quota_type": "tokens",
+              "unit": "tokens",
+              "total": 2000000,
+              "used": 500000,
+              "remaining": 1500000,
+              "held": 0,
+              "percent_used": 25.0,
+              "reset_at": "2026-12-11T00:00:00Z",
+              "subscription_expires_at": null,
+              "verification": "VERIFIED",
+              "source": "provider_api",
+              "last_verified_at": "2026-12-10T11:58:00Z",
+              "freshness": "fresh",
+              "pool_id": "zai-free-air"
+            }
+          ],
+          "health": {
+            "state": "cooldown",
+            "consecutive_failures": 3,
+            "cooldown_until": "2026-12-10T12:20:00Z",
+            "last_error_class": "http_429",
+            "last_success_at": "2026-12-10T10:00:00Z",
+            "ewma_success": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "recent_decisions": [
+    {
+      "decision_id": "d-0003",
+      "ts": "2026-12-10T11:58:00Z",
+      "client_id": "claude-code",
+      "chosen_route_id": "minimax:m3",
+      "reasons": [
+        "subscription quota VERIFIED, 82% left",
+        "openrouter:qwen3-coder:free: lower score (ESTIMATED)",
+        "deepseek:v4-flash rejected: funding_blocked"
+      ]
+    },
+    {
+      "decision_id": "d-0002",
+      "ts": "2026-12-10T11:30:00Z",
+      "client_id": "hermes-studio",
+      "chosen_route_id": "openrouter:qwen3-coder:free",
+      "reasons": [
+        "only eligible route"
+      ]
+    },
+    {
+      "decision_id": "d-0001",
+      "ts": "2026-12-10T11:00:00Z",
+      "client_id": "claude-code",
+      "chosen_route_id": null,
+      "reasons": [
+        "no eligible route",
+        "gemini:2.5-flash exhausted until reset"
+      ]
+    }
+  ],
+  "summary": {
+    "eligible_routes": 2,
+    "total_routes": 9,
+    "blocked_reason_counts": {
+      "funding_blocked": 3,
+      "exhausted": 1,
+      "auth_failed": 1,
+      "payment_blocked": 1,
+      "cooldown": 1,
+      "disabled": 1,
+      "not_integrated": 1,
+      "openrouter_not_free": 1
+    }
+  }
+}

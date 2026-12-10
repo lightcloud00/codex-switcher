@@ -5,6 +5,8 @@ export const CHECK_LIMITS_MS = {
   clients: 55_000,
   credits: 70_000,
   launch: 15_000,
+  /** The Smart Router helper has a 15 s deadline of its own. */
+  smartRouter: 20_000,
 } as const;
 
 export class CheckTimeoutError extends Error {
@@ -30,9 +32,19 @@ export function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-/** One short line for a failed check; the detail is the backend's own message or the timeout. */
-export function failedCheckText(error: unknown): string {
+/** One short line for a failed action; `prefix` says what failed ("Couldn't check", "Couldn't save"). */
+function failedText(prefix: string, error: unknown): string {
   const raw = error instanceof Error ? error.message : String(error ?? "");
   const detail = raw.replace(/^Error:\s*/, "").trim();
-  return detail ? `Couldn't check · ${detail}` : "Couldn't check";
+  return detail ? `${prefix} · ${detail}` : prefix;
+}
+
+/** One short line for a failed check; the detail is the backend's own message or the timeout. */
+export function failedCheckText(error: unknown): string {
+  return failedText("Couldn't check", error);
+}
+
+/** The same for a failed change (a setting or a route edit), so a failed save is not reported as a failed check. */
+export function failedSaveText(error: unknown): string {
+  return failedText("Couldn't save", error);
 }

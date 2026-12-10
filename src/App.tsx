@@ -1,5 +1,6 @@
 import { ProviderAccessPanel } from "./components/ProviderAccessPanel";
 import { ApiCreditsPanel } from "./components/ApiCreditsPanel";
+import { SmartRouterPanel } from "./components/SmartRouterPanel";
 import { OverviewPanel } from "./components/OverviewPanel";
 import { NextAccountsPanel } from "./components/NextAccountsPanel";
 import { ShowWeekGuide } from "./components/ShowWeekGuide";
@@ -1962,6 +1963,7 @@ function App() {
           <div className="space-y-8">
             <ApiCreditsPanel />
             <ProviderAccessPanel />
+            <SmartRouterPanel />
           </div>
         ) : view === "claude" ? (
           <ClaudeUsagePanel masked={allMasked} />
